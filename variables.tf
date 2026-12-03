@@ -10,6 +10,13 @@ EOT
     name            = string
     subscription_id = string
   }))
-  # Note: 1 additional provider-side validator is enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  validation {
+    condition = alltrue([
+      for k, v in var.consumption_budget_subscription_lookup : (
+        can(regex("^[-_a-zA-Z0-9]{1,63}$", v.name))
+      )
+    ])
+    error_message = "The consumption budget name can contain only letters, numbers, underscores, and hyphens. The consumption budget name be between 1 and 63 characters long."
+  }
 }
 
