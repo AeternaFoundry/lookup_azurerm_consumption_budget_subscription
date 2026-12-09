@@ -3,5 +3,12 @@ data "azurerm_consumption_budget_subscription" "consumption_budget_subscription_
 
   name            = each.value.name
   subscription_id = each.value.subscription_id
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      read = timeouts.value.read
+    }
+  }
 }
 

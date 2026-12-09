@@ -4,11 +4,17 @@ Map of consumption_budget_subscription_lookup, attributes below
 Required:
     - name
     - subscription_id
+Optional:
+    - timeouts (block):
+        - read (optional)
 EOT
 
   type = map(object({
     name            = string
     subscription_id = string
+    timeouts = optional(object({
+      read = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
